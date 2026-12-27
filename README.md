@@ -17,6 +17,7 @@ I was tired of trying to explain patent law to friends and family, so I built th
 [![The Patent Race: Maya vs. Jordan](screenshots/patent-race-preview.png)](https://kyukase.github.io/patent-law/The-Patent-Race-Maya-vs-Jordan.html)
 
 [Launch The Patent Race: Maya vs. Jordan](https://kyukase.github.io/patent-law/The-Patent-Race-Maya-vs-Jordan.html)
+
 ## Disclaimer
 
 The stories and simulations on this site are fictional, educational illustrations. Patent concepts are simplified and may not be fully accurate or current. They are not legal advice and should not be used to make decisions about a real patent matter. Consult a qualified patent attorney for legal guidance.
