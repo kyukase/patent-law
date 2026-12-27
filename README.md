@@ -6,5 +6,5 @@ I was tired of trying to explain patent law to friends and family, so I built th
 
 ## Launch pages
 
-- [Patent Prosecution Lifecycle tour](https://kyukase.github.io/patent-law/)
+- [Patent Prosecution Lifecycle](https://kyukase.github.io/patent-law/)
 - [Maya/Jordan patent story](https://kyukase.github.io/patent-law/Maya-Jordan-story.html)
