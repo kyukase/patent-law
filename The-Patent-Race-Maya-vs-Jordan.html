@@ -72,7 +72,7 @@ body { margin:0; }
   height:38px; background:transparent; border:1px solid var(--c-m-bd); border-radius:999px;
   color:var(--c-m); font-size:15px; font-weight:600; padding:0 16px;
 }
-#menu-btn { display:none; width:38px; padding:0; align-items:center; justify-content:center; flex-shrink:0; }
+#menu-btn { display:flex; width:38px; padding:0; align-items:center; justify-content:center; flex-shrink:0; }
 #rdr-panel {
   display:none; position:absolute; top:calc(100% + 10px); right:0; width:240px;
   background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
@@ -228,8 +228,8 @@ body { margin:0; }
   .jl .cbtn:hover:not(:disabled) { border-color:var(--c-j); }
   .sb-btn:hover:not(.active) { background:var(--bg-card2); }
 }
+@media (min-width:1001px) { #sidebar.closed { display:none; } }
 @media (max-width:1000px) {
-  #menu-btn { display:flex; }
   #sidebar { display:none; position:fixed; z-index:20; left:0; top:72px; box-shadow:var(--shadow); }
   #sidebar.open { display:block; }
 }
@@ -786,11 +786,24 @@ function toggleColl(id) {
   btn.classList.toggle('open', !open);
 }
 
-function toggleMenu(open) {
-  var s = document.getElementById('sidebar');
-  open = s.classList.toggle('open', open);
-  document.getElementById('menu-btn').setAttribute('aria-expanded', open);
+// Wide windows: the list sits beside the story until the button hides it.
+// Narrow windows: the list opens over the story and closes after a choice.
+var narrow = window.matchMedia('(max-width:1000px)');
+function syncMenuBtn() {
+  var c = document.getElementById('sidebar').classList;
+  document.getElementById('menu-btn').setAttribute('aria-expanded', narrow.matches ? c.contains('open') : !c.contains('closed'));
 }
+function toggleMenu(open) {
+  var c = document.getElementById('sidebar').classList;
+  if (narrow.matches) c.toggle('open', open);
+  else if (open === undefined) c.toggle('closed');
+  syncMenuBtn();
+}
+narrow.addEventListener('change', function() {
+  document.getElementById('sidebar').classList.remove('open');
+  syncMenuBtn();
+});
+syncMenuBtn();
 document.addEventListener('click', function(e) {
   if (!document.getElementById('sidebar').contains(e.target) && !document.getElementById('menu-btn').contains(e.target))
     toggleMenu(false);
