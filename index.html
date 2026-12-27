@@ -4,8 +4,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: https://azure.assets.harvey.ai; connect-src 'none'; webrtc 'block'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tour mockup: Patent Prosecution Lifecycle</title>
-<meta name="claude:search" content="A painted pea vine on a dark night background maps the stages of getting a patent, from seed to flower. This version tries a new walkthrough: the step text stays in a fixed glass panel on the left while the rest of the plant dims and a soft light picks out each stage in turn. Also called a guided tour, onboarding walkthrough or coach marks mockup.">
+<title>Patent Prosecution Lifecycle</title>
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1d1c'/%3E%3Cpath d='M16 28V12' stroke='%23c4862a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 17c-6 0-9-4-9-9 6 0 9 4 9 9z' fill='%237fae4a'/%3E%3Cpath d='M16 13c5 0 8-3 8-8-5 0-8 3-8 8z' fill='%23a3c95a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6153,8 +6152,6 @@ window.blipFoldKeys = function (root) {
   .sp-bub.b3::after { display:none; }
   @media (max-width:760px) { .sp-bub.b3 { left:12px; right:64px; top:62px; max-width:none; font-size:.8rem; } }
   .sp-bub.b2.above::after { left:50%; margin-left:-8px; top:auto; bottom:-7px; margin-top:0; }
-  .replay-intro { margin-left:8px; font:700 .72rem Georgia, serif; color:#2f1c0b; background:rgba(255,232,190,.35); border:0; border-radius:4px; padding:7px 10px; cursor:pointer; white-space:nowrap; }
-  .replay-intro:hover, .replay-intro:focus-visible { background:rgba(255,232,190,.6); outline:none; }
   body:not(.chrome-hidden) .sp-bub, body.leaf-mode .sp-bub, body.reading .sp-bub { }
   @media (prefers-reduced-motion: reduce) { .sp-bub { transition:none; } }
 </style>
@@ -6164,7 +6161,7 @@ window.blipFoldKeys = function (root) {
   const b1 = document.createElement('div'); b1.className = 'sp-bub b1'; b1.textContent = 'So you want to get a patent for your invention?';
   const b2 = document.createElement('div'); b2.className = 'sp-bub b2'; b2.textContent = 'To get started, begin here.';
   const b3 = document.createElement('div'); b3.className = 'sp-bub b3';
-  b3.innerHTML = '<b>Before you start:</b> this guide is general information as of ' + (typeof AS_OF !== 'undefined' ? AS_OF : 'Nov. 2026') + ', not advice about your application. Your clinic team tracks your actual deadlines.<br><span style="display:block;margin-top:6px"><b>New here?</b> A short walkthrough plays on your first visit. Press \u25A0 in the top-right corner to stop it, or \u25B6 to play it again anytime. Some stage pages have their own \u25B6 walkthrough too.</span>';
+  b3.innerHTML = '<b>Before you start:</b> this guide is general information as of ' + (typeof AS_OF !== 'undefined' ? AS_OF : 'Nov. 2026') + ', not advice about your application. Your clinic team tracks your actual deadlines.';
   map.append(b1, b2, b3);
   function place() {
     const lab = document.querySelector('#plant .vs[data-stage="grace"] .p-name'); if (!lab) return;
@@ -6183,16 +6180,8 @@ window.blipFoldKeys = function (root) {
     }
   }
   function show() { place(); b3.classList.add('on'); }
-  // first visit only; the wooden panel offers a replay
+  // first visit only
   if (!localStorage.getItem('blipIntroSeen')) { window.blipFirstVisit = true; setTimeout(show, 700); localStorage.setItem('blipIntroSeen', '1'); }
-  const panel = document.getElementById('wood-panel');
-  if (panel) {
-    const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'replay-intro'; rb.textContent = '\u21BA Replay intro';
-    rb.addEventListener('click', e => { e.stopPropagation(); b1.classList.remove('on'); b2.classList.remove('on'); b3.classList.remove('on');
-      document.querySelector('.wood-block')?.click();
-      setTimeout(() => { show(); map.addEventListener('click', () => { b1.classList.remove('on'); b2.classList.remove('on'); b3.classList.remove('on'); }, { once:true }); }, 450); });
-    panel.appendChild(rb);
-  }
   window.addEventListener('resize', place);
   new MutationObserver(() => requestAnimationFrame(place)).observe(document.getElementById('plant'), { attributes:true, subtree:true, attributeFilter:['style'] });
   // bubbles retire once the visitor clicks anything on the plant
@@ -6201,228 +6190,10 @@ window.blipFoldKeys = function (root) {
 </script>
 <style id="blip-appeal-story">
   #appeal-view .pd-chips, #appeal-view .hero-chips { display:none !important; }   /* minor steps now live inside the step cards */
-  .ap-bub { position:fixed; z-index:58; width:min(300px, calc(100vw - 24px)); background:#f4e8cc; color:#2b1d0e; border-radius:16px; padding:12px 15px 10px;
     box-shadow:0 8px 22px rgba(0,0,0,.6); font:italic 600 1.02rem/1.4 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s ease, left .4s ease, top .4s ease; }
-  .ap-bub.on { opacity:1; transform:none; }
-  .ap-bub::after { content:""; position:absolute; width:16px; height:16px; background:#f4e8cc; transform:rotate(45deg); top:var(--ty, 50%); margin-top:-8px; }
-  .ap-bub.pt-r::after { left:-7px; } .ap-bub.pt-l::after { right:-7px; }
-  .ap-bub.pt-b::after { top:-7px; margin-top:0; left:var(--tx, 50%); margin-left:-8px; } .ap-bub.pt-t::after { top:auto; bottom:-7px; margin-top:0; left:var(--tx, 50%); margin-left:-8px; }
-  .ap-bub .ab-step { display:block; font:700 .66rem system-ui, sans-serif; font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:#7a5a32; margin-bottom:3px; }
-  .ap-bub .ab-nav { display:flex; align-items:center; gap:6px; margin-top:9px; font:600 .78rem system-ui, sans-serif; font-style:normal; }
-  .ap-bub .ab-nav button { border:0; border-radius:999px; padding:5px 11px; cursor:pointer; font:inherit; }
-  .ap-bub .ab-next { background:#3b2410; color:#f4e8cc; margin-left:auto; } .ap-bub .ab-back { background:rgba(59,36,16,.12); color:#3b2410; }
-  .ap-bub .ab-skip { background:none; color:#7a5a32; text-decoration:underline; padding:5px 4px !important; }
-  .ap-bub .ab-card { background:none; color:#3b2410; text-decoration:underline; padding:5px 2px !important; }
-  .ap-bub button:focus-visible { outline:2px solid #3b2410; outline-offset:2px; }
   #plant .ap-focus { outline:2px solid #f2d48a; outline-offset:4px; border-radius:6px; }
-  .mp-replay { position:absolute !important; top:74px !important; right:22px !important; z-index:28; }
-  @media (max-width:760px) { .mp-replay { top:72px !important; right:20px !important; z-index:40; } }
-  body:not(.chrome-hidden) .mp-replay { opacity:0; pointer-events:none; }
-  body.mp-walk .sp-bub.b1, body.mp-walk .sp-bub.b2 { display:none !important; }
   #leaf-view .ap-focus, #appeal-view .ap-focus { outline:2px solid #f2d48a; outline-offset:4px; border-radius:8px; }
-  .ap-replay { position:absolute; top:14px; right:16px; z-index:20; font:600 .78rem system-ui, sans-serif; color:#f1ece0; background:rgba(14,11,8,.6); border:1px solid #4a4238; border-radius:999px; padding:7px 14px; cursor:pointer; min-width:38px; font-size:1rem; line-height:1; }
-  .ap-replay:hover, .ap-replay:focus-visible { border-color:#a8946c; outline:none; }
-  @media (max-width:760px) { .ap-replay { top:58px; right:12px; } .ap-bub { left:12px !important; right:12px; width:auto; top:auto !important; bottom:14px; } .ap-bub::after { display:none; } }
-  @media (prefers-reduced-motion: reduce) { .ap-bub { transition:none; } }
 </style>
-<script>
-(function () {
-  const view = document.getElementById('appeal-view'); if (!view) return;
-  // story: one plain sentence per step; the card behind each label holds the deadlines and details
-  const STEPS = [
-    { topic:'appeal-start',    say:'The examiner said no twice. You can ask a panel of judges to take a look.' },
-    { topic:'appeal-notice',   say:'First, we tell the Patent Office you\u2019re appealing.' },
-    { hash:'#/appeal/brief',   say:'Then both sides make their case in writing.' },
-    { topic:'appeal-decision', say:'The judges decide, one claim at a time.' },
-    { topic:'appeal-court',    say:'If you lose, you still have options, including going to court.' },
-    { topic:'appeal-end',      say:'Either way, the application then heads back to the examiner or on toward allowance.' }
-  ];
-  const bub = document.createElement('div'); bub.className = 'ap-bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-live', 'polite'); bub.hidden = true;
-  document.body.appendChild(bub);
-  let i = 0, on = false;
-  const lab = s => [...view.querySelectorAll(s.topic ? `[data-topic="${s.topic}"]` : `[data-hash="${s.hash}"]`)].find(e => e.getClientRects().length && !e.closest('.pd-chips, .hero-chips'));
-  function draw() {
-    const s = STEPS[i], el = lab(s);
-    view.querySelectorAll('.ap-focus').forEach(x => x.classList.remove('ap-focus'));
-    bub.innerHTML = `<span class="ab-step">Step ${i + 1} of ${STEPS.length}</span><span class="ab-say"></span>
-      <div class="ab-nav">${i ? '<button type="button" class="ab-back">\u2190 Back</button>' : ''}
-      <button type="button" class="ab-next">${i === STEPS.length - 1 ? 'Done' : 'Next \u2192'}</button></div>`;
-    bub.querySelector('.ab-say').textContent = s.say;
-    bub.hidden = false; requestAnimationFrame(() => bub.classList.add('on'));
-    if (!el) return;
-    el.classList.add('ap-focus'); el.scrollIntoView({ block: window.innerWidth <= 760 ? 'center' : 'nearest', behavior: 'smooth' });
-    const r0 = el.getBoundingClientRect(), roomR = window.innerWidth - r0.right - 26;
-    bub.style.width = window.innerWidth > 760 && roomR >= 200 && roomR < 300 ? roomR + 'px' : '';   // narrow the bubble so it fits to the right of edge labels
-    const r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
-    // try beside, then below, then above the label; take the first spot that covers no other label
-    const others = [...view.querySelectorAll('.hero-lab')].filter(o => o !== el && o.getClientRects().length).map(o => o.getBoundingClientRect());
-    const cy = r.top + Math.min(r.height, 60) / 2, clampY = y => Math.min(H - bh - 10, Math.max(60, y)), clampX = x => Math.min(W - bw - 8, Math.max(8, x));
-    const spots = [
-      { side:'r', x:r.right + 18, y:clampY(cy - bh / 2) }, { side:'l', x:r.left - 18 - bw, y:clampY(cy - bh / 2) }, { side:'l', x:r.left - 18 - bw, y:clampY(cy - 22) },
-      { side:'b', x:clampX(r.left + r.width / 2 - bw / 2), y:r.bottom + 16 }, { side:'t', x:clampX(r.left + r.width / 2 - bw / 2), y:r.top - 16 - bh } ];
-    const fits = q => q.x >= 8 && q.x + bw <= W - 8 && q.y >= 50 && q.y + bh <= H - 8;
-    const clear = q => !others.some(o => q.x < o.right + 6 && q.x + bw > o.left - 6 && q.y < o.bottom + 6 && q.y + bh > o.top - 6);
-    const spot = spots.find(q => fits(q) && clear(q)) || spots.find(fits) || spots[1];
-    bub.classList.remove('pt-r', 'pt-l', 'pt-b', 'pt-t'); bub.classList.add('pt-' + spot.side);
-    bub.style.left = spot.x + 'px'; bub.style.top = spot.y + 'px';
-    if (spot.side === 'r' || spot.side === 'l') bub.style.setProperty('--ty', Math.max(18, Math.min(bh - 18, cy - spot.y)) + 'px');
-    else bub.style.setProperty('--tx', Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - spot.x)) + 'px');
-  }
-  function start() { i = 0; on = true; draw(); setTimeout(() => bub.querySelector('.ab-next')?.focus({ preventScroll:true }), 50); }
-  function stop() { on = false; bub.classList.remove('on'); bub.hidden = true; view.querySelectorAll('.ap-focus').forEach(x => x.classList.remove('ap-focus')); }
-  bub.addEventListener('click', e => {
-    if (e.target.closest('.ab-next')) { if (i < STEPS.length - 1) { i++; draw(); } else stop(); }
-    else if (e.target.closest('.ab-back')) { i--; draw(); }
-  });
-  document.addEventListener('keydown', e => { if (!on) return; if (e.key === 'Escape') stop(); });
-  const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ap-replay'; rb.textContent = '\u25B6'; rb.title = 'Walk me through the appeal';
-  const sync = () => { rb.textContent = on ? '\u25A0' : '\u25B6'; rb.title = on ? 'End walkthrough' : 'Walk me through the appeal'; rb.setAttribute('aria-label', rb.title); rb.setAttribute('aria-pressed', String(on)); };
-  rb.addEventListener('click', () => { on ? stop() : start(); sync(); }); view.appendChild(rb); sync();
-  bub.addEventListener('click', () => setTimeout(sync, 0));
-  document.addEventListener('keydown', () => setTimeout(sync, 0));
-  // plays by itself on the first visit to the appeal page only
-  const check = () => {
-    const here = location.hash === '#/appeal';
-    if (!here) { if (on) { stop(); sync(); } return; }
-    if (on) setTimeout(draw, 300);
-  };
-  window.addEventListener('hashchange', check); setTimeout(check, 300);
-  window.addEventListener('resize', () => { if (on) draw(); });
-})();
-</script>
-<script>
-(function () {
-  // public disclosure (roots) walkthrough: same bubbles as the appeal page; the leaf view is re-rendered, so the button is re-added
-  const view = document.getElementById('leaf-view'); if (!view) return;
-  const HASH = '#/leaf/grace';
-  const STEPS = [
-    { label:'Your own disclosure',     say:'Telling the public about your invention starts a 1-year clock. File within that year and your own disclosure won\u2019t count against you.' },
-    { label:'Over 1 year before',      say:'Wait longer than a year, and your own disclosure can block your patent.' },
-    { label:'Someone else, after you', say:'Once you\u2019ve gone public, someone who shares the same thing afterward generally can\u2019t be used against you.' },
-    { label:'Others went first',       say:'But if someone else went public first, on their own, that can block you. The grace period doesn\u2019t help here.' },
-    { label:'They filed first',        say:'The same goes for someone who filed their own U.S. application before you.' },
-    { label:'Kept confidential',       say:'The safest path: keep it confidential until you file, and talk to us before you share anything.' }
-  ];
-  const bub = document.createElement('div'); bub.className = 'ap-bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-live', 'polite'); bub.hidden = true;
-  document.body.appendChild(bub);
-  let i = 0, on = false;
-  const labs = () => [...view.querySelectorAll('.hero-labs .hero-lab')].filter(e => e.getClientRects().length);
-  const lab = s => labs().find(e => (e.querySelector('b')?.textContent || '').replace(/\s+/g, ' ').trim() === s.label)
-    || [...view.querySelectorAll('.hero-rows .ex-row, .hero-rows button')].find(e => e.getClientRects().length && (e.querySelector('b')?.textContent || '').trim() === s.label);
-  function draw() {
-    const s = STEPS[i], el = lab(s);
-    view.querySelectorAll('.ap-focus').forEach(x => x.classList.remove('ap-focus'));
-    bub.innerHTML = `<span class="ab-step">Step ${i + 1} of ${STEPS.length}</span><span class="ab-say"></span>
-      <div class="ab-nav">${i ? '<button type="button" class="ab-back">\u2190 Back</button>' : ''}
-      <button type="button" class="ab-next">${i === STEPS.length - 1 ? 'Done' : 'Next \u2192'}</button></div>`;
-    bub.querySelector('.ab-say').textContent = s.say;
-    bub.hidden = false; requestAnimationFrame(() => bub.classList.add('on'));
-    if (!el) return;
-    el.classList.add('ap-focus'); el.scrollIntoView({ block: window.innerWidth <= 760 ? 'center' : 'nearest', behavior: 'smooth' });
-    if (window.innerWidth <= 760) return;   // phones: bubble docks at the bottom
-    const r0 = el.getBoundingClientRect(), roomR = window.innerWidth - r0.right - 26;
-    bub.style.width = roomR >= 200 && roomR < 300 ? roomR + 'px' : '';
-    const r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
-    const others = labs().filter(o => o !== el).map(o => o.getBoundingClientRect());
-    const cy = r.top + Math.min(r.height, 60) / 2, clampY = y => Math.min(H - bh - 10, Math.max(60, y)), clampX = x => Math.min(W - bw - 8, Math.max(8, x));
-    const spots = [
-      { side:'r', x:r.right + 18, y:clampY(cy - bh / 2) }, { side:'l', x:r.left - 18 - bw, y:clampY(cy - bh / 2) },
-      { side:'b', x:clampX(r.left + r.width / 2 - bw / 2), y:r.bottom + 16 }, { side:'t', x:clampX(r.left + r.width / 2 - bw / 2), y:r.top - 16 - bh } ];
-    const fits = q => q.x >= 8 && q.x + bw <= W - 8 && q.y >= 50 && q.y + bh <= H - 8;
-    const clear = q => !others.some(o => q.x < o.right + 6 && q.x + bw > o.left - 6 && q.y < o.bottom + 6 && q.y + bh > o.top - 6);
-    const spot = spots.find(q => fits(q) && clear(q)) || spots.find(fits) || spots[0];
-    bub.classList.remove('pt-r', 'pt-l', 'pt-b', 'pt-t'); bub.classList.add('pt-' + spot.side);
-    bub.style.left = spot.x + 'px'; bub.style.top = spot.y + 'px';
-    if (spot.side === 'r' || spot.side === 'l') bub.style.setProperty('--ty', Math.max(18, Math.min(bh - 18, cy - spot.y)) + 'px');
-    else bub.style.setProperty('--tx', Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - spot.x)) + 'px');
-  }
-  const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ap-replay';
-  const sync = () => { rb.textContent = on ? '\u25A0' : '\u25B6'; rb.title = on ? 'End walkthrough' : 'Walk me through public disclosure'; rb.setAttribute('aria-label', rb.title); rb.setAttribute('aria-pressed', String(on)); };
-  function start() { i = 0; on = true; draw(); sync(); setTimeout(() => bub.querySelector('.ab-next')?.focus({ preventScroll:true }), 50); }
-  function stop() { on = false; bub.classList.remove('on'); bub.hidden = true; view.querySelectorAll('.ap-focus').forEach(x => x.classList.remove('ap-focus')); sync(); }
-  rb.addEventListener('click', () => on ? stop() : start());
-  bub.addEventListener('click', e => {
-    if (e.target.closest('.ab-next')) { if (i < STEPS.length - 1) { i++; draw(); } else stop(); }
-    else if (e.target.closest('.ab-back')) { i--; draw(); }
-  });
-  document.addEventListener('keydown', e => { if (on && e.key === 'Escape') stop(); });
-  const check = () => {
-    if (location.hash !== HASH) { if (on) stop(); rb.remove(); return; }
-    setTimeout(() => { if (location.hash !== HASH) return; if (!view.querySelector('.hero-roots')) return; view.appendChild(rb); sync(); if (on) draw(); }, 350);
-  };
-  window.addEventListener('hashchange', check); setTimeout(check, 300);
-  new MutationObserver(() => { if (location.hash === HASH && !rb.isConnected && view.querySelector('.hero-roots')) { view.appendChild(rb); sync(); } }).observe(view, { childList:true });
-  window.addEventListener('resize', () => { if (on) draw(); });
-})();
-</script>
-<script>
-(function () {
-  // main plant walkthrough: one plain sentence per stage, in story order; reuses the appeal bubble styles
-  const map = document.getElementById('map'); if (!map) return;
-  const STEPS = [
-    { st:'seed', say:'So you want to get a patent for your invention? Here\u2019s how it usually goes, one step at a time.' },
-    { st:'provisional', say:'Many inventors start with a provisional application: a quicker, simpler filing that holds your place in line for 12 months. Ideally, file it before you show your invention to anyone.', noDesign:true },
-    { st:'grace',       say:'Talk to us before you share your invention publicly. In the U.S., sharing it starts a 1-year clock to file, but in many other countries it can cost you the patent right away.' },
-    { st:'filing',      say:'Next, we file the full U.S. application. This is the one the Patent Office examines.' },
-    { st:'exam',        say:'An examiner reviews it. Usually they push back, we reply, and this can go back and forth a few times.' },
-    { st:'decision',    say:'If the examiner still says no, you reach a decision point, and you have choices.' },
-    { st:'rce',         say:'You can keep working with the examiner by asking for continued examination\u2026' },
-    { st:'appeal',      say:'\u2026or ask a panel of judges to review the rejection.' },
-    { st:['abandon', 'continuing', 'pct'], say:'There are side paths, too. Miss a deadline and the application is abandoned, though it can sometimes be revived. You can also file a related application for more claims, or an international one to protect your invention abroad.' },
-    { st:'allowance',   say:'When the examiner agrees, you get a Notice of Allowance. Then the issue fee is due.' },
-    { st:'issue',       say:'Your patent issues! Now you can stop others from using your invention without permission.' }
-  ];
-  const steps = () => STEPS.filter(s => !(s.noDesign && typeof variant !== 'undefined' && variant === 'design'));
-  const bub = document.createElement('div'); bub.className = 'ap-bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-live', 'polite'); bub.hidden = true;
-  document.body.appendChild(bub);
-  let i = 0, on = false;
-  const names = () => [...document.querySelectorAll('#plant .vs .p-name')].filter(e => e.getClientRects().length);
-  const one = st => { if (st === 'seed') return document.querySelector('#plant svg ellipse[data-hl="grace"]'); const v = document.querySelector(`#plant .vs[data-stage="${st}"]`); const n = v && v.querySelector('.p-name'); return n && n.getClientRects().length ? n : null; };
-  const all = s => [].concat(s.st).map(one).filter(Boolean), lab = s => all(s)[0] || null;
-  function draw() {
-    const S = steps(), s = S[i], el = lab(s);
-    document.querySelectorAll('#plant .ap-focus').forEach(x => x.classList.remove('ap-focus'));
-    bub.innerHTML = `<span class="ab-step">Step ${i + 1} of ${S.length}</span><span class="ab-say"></span>
-      <div class="ab-nav">${i ? '<button type="button" class="ab-back">\u2190 Back</button>' : ''}
-      <button type="button" class="ab-next">${i === S.length - 1 ? 'Done' : 'Next \u2192'}</button></div>`;
-    bub.querySelector('.ab-say').textContent = s.say;
-    bub.hidden = false; requestAnimationFrame(() => bub.classList.add('on'));
-    if (!el) return;
-    all(s).forEach(x => x.classList.add('ap-focus'));
-    if (window.innerWidth <= 760) { el.scrollIntoView({ block:'center', behavior:'smooth' }); return; }
-    bub.style.width = '';
-    const r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
-    const others = names().filter(o => !all(s).includes(o)).map(o => o.getBoundingClientRect());
-    const cy = r.top + r.height / 2, clampY = y => Math.min(H - bh - 10, Math.max(60, y)), clampX = x => Math.min(W - bw - 8, Math.max(8, x));
-    const spots = [
-      { side:'r', x:r.right + 18, y:clampY(cy - bh / 2) }, { side:'l', x:r.left - 18 - bw, y:clampY(cy - bh / 2) },
-      { side:'t', x:clampX(r.left + r.width / 2 - bw / 2), y:r.top - 16 - bh }, { side:'b', x:clampX(r.left + r.width / 2 - bw / 2), y:r.bottom + 16 } ];
-    const fits = q => q.x >= 8 && q.x + bw <= W - 8 && q.y >= 50 && q.y + bh <= H - 8;
-    const clear = q => !others.some(o => q.x < o.right + 6 && q.x + bw > o.left - 6 && q.y < o.bottom + 6 && q.y + bh > o.top - 6);
-    const spot = spots.find(q => fits(q) && clear(q)) || spots.find(fits) || spots[0];
-    bub.classList.remove('pt-r', 'pt-l', 'pt-b', 'pt-t'); bub.classList.add('pt-' + spot.side);
-    bub.style.left = spot.x + 'px'; bub.style.top = spot.y + 'px';
-    if (spot.side === 'r' || spot.side === 'l') bub.style.setProperty('--ty', Math.max(18, Math.min(bh - 18, cy - spot.y)) + 'px');
-    else bub.style.setProperty('--tx', Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - spot.x)) + 'px');
-  }
-  const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ap-replay mp-replay';
-  const sync = () => { rb.textContent = on ? '\u25A0' : '\u25B6'; rb.title = on ? 'End walkthrough' : 'Walk me through the whole process'; rb.setAttribute('aria-label', rb.title); rb.setAttribute('aria-pressed', String(on)); };
-  function start() { i = 0; on = true; document.body.classList.add('mp-walk'); draw(); sync(); setTimeout(() => bub.querySelector('.ab-next')?.focus({ preventScroll:true }), 50); }
-  function stop() { on = false; document.body.classList.remove('mp-walk'); bub.classList.remove('on'); bub.hidden = true; document.querySelectorAll('#plant .ap-focus').forEach(x => x.classList.remove('ap-focus')); sync(); }
-  rb.addEventListener('click', e => { e.stopPropagation(); on ? stop() : start(); });
-  bub.addEventListener('click', e => {
-    if (e.target.closest('.ab-next')) { if (i < steps().length - 1) { i++; draw(); } else stop(); }
-    else if (e.target.closest('.ab-back')) { i--; draw(); }
-  });
-  document.addEventListener('keydown', e => { if (on && e.key === 'Escape') stop(); });
-  map.appendChild(rb); sync();
-  // first visit: start the main walkthrough by itself (main plant view only)
-  if (window.blipFirstVisit && /^#?\/?$/.test(location.hash)) setTimeout(() => { if (!on && /^#?\/?$/.test(location.hash)) start(); }, 1400);
-  window.addEventListener('hashchange', () => { if (on && !/^#?\/?$/.test(location.hash)) stop(); });
-  window.addEventListener('resize', () => { if (on) draw(); });
-  document.addEventListener('click', e => { if (on && e.target.closest('.var-btn, .wood-panel button')) { i = Math.min(i, steps().length - 1); setTimeout(draw, 400); } });
-})();
-</script>
 <style id="tcard-theme">
 /* selected label: soft glow instead of a hard outline */
 .tc-on { outline:none !important; border-radius:10px;
@@ -6549,144 +6320,5 @@ body.tc-open :is(.hero-lab, .rt-lab):not(.tc-on):hover { opacity:.85; }
   box-shadow:0 0 0 .5px rgba(220,211,255,.3), 0 0 14px rgba(180,160,255,.32) !important; }
 .plant.vine .vine-stage .p-label .p-name { transition:color .35s ease, background-color .35s ease, box-shadow .35s ease, text-shadow .35s ease, opacity .45s ease; }
 </style>
-<style id="tour-bar-style">
-/* ---- Walkthrough controls: two triangles (back / forward) in one fixed place, glowing glass like the info boxes ---- */
-#tour-bar { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 10px); z-index:59; display:flex; align-items:center; gap:10px; padding:6px;
-  background:rgba(28,24,30,.72); -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
-  border:1px solid rgba(200,186,255,.32); border-radius:999px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset, 0 0 30px rgba(180,160,255,.18), 0 12px 30px rgba(0,0,0,.5);
-  opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease; }
-#tour-bar.on { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
-#tour-bar button { width:42px; height:42px; border:0; border-radius:50%; padding:0; cursor:pointer; display:grid; place-items:center;
-  background:rgba(255,255,255,.04); color:#ece6ff; transition:background-color .25s ease, box-shadow .25s ease, opacity .25s ease; }
-#tour-bar button svg { width:16px; height:16px; fill:currentColor; filter:drop-shadow(0 0 6px rgba(200,186,255,.55)); }
-#tour-bar button:hover, #tour-bar button:focus-visible { background:rgba(200,186,255,.14); box-shadow:0 0 16px rgba(180,160,255,.35); outline:none; }
-#tour-bar .tb-back:disabled { opacity:.3; cursor:default; background:none; box-shadow:none; }
-#tour-bar .tb-count { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }   /* read aloud by screen readers only */
-/* the cards keep only their words (and any Skip or card link); stepping lives in the triangles */
-body.tour-on .ap-bub .ab-back, body.tour-on .ap-bub .ab-next, body.tour-on .ap-bub .ab-step { display:none !important; }
-body.tour-on .ap-bub .ab-nav:not(:has(.ab-skip, .ab-card)) { display:none; }
-@media (max-width:760px) { body.tour-on .ap-bub { bottom:80px !important; } #tour-bar { bottom:14px; } }
-@media (prefers-reduced-motion: reduce) { #tour-bar, #tour-bar button { transition:none; } }
-</style>
-<script id="tour-bar-script">
-/* Walkthrough control bar. Every tour on the page shows its step in a speech-bubble card (.ap-bub) with its own
-   Back / Next buttons; this bar stays in one place and presses those buttons for whichever tour is running.
-   Clicking anywhere outside the card (except on a button, link or label) also moves to the next step, and the
-   left / right arrow keys go back / forward (unless the painting is zoomed in, where they pan it). */
-(() => {
-  const bar = document.createElement('div');
-  bar.id = 'tour-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Walkthrough');
-  const tri = d => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '"/></svg>';
-  bar.innerHTML = '<button type="button" class="tb-back" aria-label="Back">' + tri('M11.5 2.5v11L3 8z') + '</button>'
-    + '<span class="tb-count" aria-live="polite"></span>'
-    + '<button type="button" class="tb-next" aria-label="Next">' + tri('M4.5 2.5v11L13 8z') + '</button>';
-  document.body.appendChild(bar);
-  const backBtn = bar.querySelector('.tb-back'), nextBtn = bar.querySelector('.tb-next'), count = bar.querySelector('.tb-count');
-  const active = () => [...document.querySelectorAll('.ap-bub')].find(b => !b.hidden && b.classList.contains('on'));
-  function sync() {
-    const b = active();
-    if (!b) { bar.classList.remove('on'); document.body.classList.remove('tour-on'); return; }
-    const back = b.querySelector('.ab-back'), next = b.querySelector('.ab-next'), step = b.querySelector('.ab-step');
-    backBtn.disabled = !back;
-    nextBtn.setAttribute('aria-label', next && /done/i.test(next.textContent) ? 'Finish' : 'Next');
-    count.textContent = step ? step.textContent.trim() : '';
-    bar.classList.add('on'); document.body.classList.add('tour-on');
-  }
-  let queued = false;
-  const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); } };
-  new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
-  const press = which => { const b = active(); const btn = b && b.querySelector(which); if (btn) btn.click(); soon(); };
-  backBtn.addEventListener('click', () => press('.ab-back'));
-  nextBtn.addEventListener('click', () => press('.ab-next'));
-  // click anywhere outside the card = next (a drag to pan the painting doesn't count)
-  let down = null;
-  document.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }, true);
-  document.addEventListener('click', e => {
-    if (!active() || document.body.classList.contains('tc-open')) return;
-    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    if (e.target.closest && e.target.closest('.ap-bub, #tour-bar, #tcard, button, a, input, select, textarea, label, summary, [role="button"], ' +
-        '[data-topic], [data-card], [data-hash], [data-hl], [data-stage], .hero-lab, .rt-lab, .p-label, .zoom-ctrl')) return;
-    e.preventDefault(); e.stopPropagation();
-    press('.ab-next');
-  }, true);
-  document.addEventListener('keydown', e => {
-    if (!active() || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.closest && e.target.closest('input, textarea, select, #tcard')) return;
-    if (typeof PZ !== 'undefined' && PZ.s > PZ.fit * 1.001) return;   // zoomed in: arrows pan the painting
-    e.preventDefault(); e.stopPropagation();
-    press(e.key === 'ArrowRight' ? '.ab-next' : '.ab-back');
-  }, true);
-  sync();
-})();
-</script>
-<style id="mock-tour-style">
-/* Mockup: the main walkthrough's text stays docked in one place; a soft spotlight shows where on the plant */
-#mk-spot { position:fixed; inset:0; width:100vw; height:100vh; z-index:50; pointer-events:none; opacity:0; transition:opacity .6s ease; }
-#mk-spot ellipse { transition:cx .8s cubic-bezier(.45,0,.2,1), cy .8s cubic-bezier(.45,0,.2,1), rx .8s cubic-bezier(.45,0,.2,1), ry .8s cubic-bezier(.45,0,.2,1); }
-body.mp-walk #mk-spot { opacity:1; }
-body.mp-walk .sp-bub.b3 { display:none !important; }
-
-body.mp-walk .ap-bub { left:28px !important; top:72px !important; bottom:auto !important; width:340px !important; transform:none !important;
-  background:linear-gradient(180deg, rgba(36,30,44,.88), rgba(24,20,30,.92)); color:#efe7da; border:1px solid rgba(200,186,255,.22);
-  box-shadow:0 0 0 1px rgba(0,0,0,.3), 0 10px 40px rgba(0,0,0,.55), 0 0 30px rgba(170,150,255,.12); backdrop-filter:blur(8px);
-  border-radius:16px; padding:18px 20px 16px; font-style:normal; transition:opacity .35s ease; }
-body.mp-walk .ap-bub::after { display:none !important; }
-body.mp-walk .ap-bub .mk-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px; }
-body.mp-walk .ap-bub .mk-stage { font:600 1.12rem/1.25 Inter, system-ui, sans-serif; color:#f2d48a; }
-body.mp-walk .ap-bub .mk-count { font:600 .7rem system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#a99fc4; white-space:nowrap; }
-body.mp-walk .ap-bub .ab-say { display:block; font:400 .98rem/1.55 Inter, system-ui, sans-serif; color:#e9e1d4; transition:opacity .3s ease; }
-body.mp-walk .ap-bub .mk-dots { display:flex; gap:6px; margin-top:14px; }
-body.mp-walk .ap-bub .mk-dots i { width:7px; height:7px; border-radius:50%; background:rgba(200,186,255,.22); transition:background .4s ease, transform .4s ease; }
-body.mp-walk .ap-bub .mk-dots i.done { background:rgba(242,212,138,.55); }
-body.mp-walk .ap-bub .mk-dots i.now { background:#f2d48a; transform:scale(1.35); box-shadow:0 0 8px rgba(242,212,138,.7); }
-body.mp-walk #plant .ap-focus { outline:none !important; }
-body.mp-walk #plant .ap-focus.p-name, body.mp-walk #plant .ap-focus { color:#f2d48a !important; text-shadow:0 0 14px rgba(242,212,138,.75), 0 1px 10px rgba(0,0,0,.9) !important; transition:color .5s ease, text-shadow .5s ease; }
-@media (max-width:760px) { body.mp-walk .ap-bub { left:12px !important; right:12px; width:auto !important; top:auto !important; bottom:80px !important; } }
-@media (prefers-reduced-motion: reduce) { #mk-spot, #mk-spot ellipse { transition:none; } }
-</style>
-<script id="mock-tour-script">
-(function () {
-  const NS = 'http://www.w3.org/2000/svg', spot = document.createElementNS(NS, 'svg'); spot.id = 'mk-spot';
-  spot.innerHTML = '<defs><filter id="mk-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>' +
-    '<mask id="mk-mask"><rect width="100%" height="100%" fill="white"/><g filter="url(#mk-soft)" fill="black">' +
-    '<ellipse rx="0" ry="0"/><ellipse rx="0" ry="0"/><ellipse rx="0" ry="0"/><ellipse rx="0" ry="0"/></g></mask></defs>' +
-    '<rect width="100%" height="100%" fill="rgb(6,5,10)" fill-opacity=".84" mask="url(#mk-mask)"/>';
-  document.body.appendChild(spot);
-  const holes = [...spot.querySelectorAll('mask ellipse')];
-  // each focused stage: its label plus its own part of the painting
-  function boxes(foc) {
-    const out = foc.map(el => {
-      const v = el.closest('.vs'), st = v && v.dataset.stage, rs = [el.getBoundingClientRect()];
-      if (st) document.querySelectorAll('#plant svg [data-hl="' + st + '"]').forEach(x => { const r = x.getBoundingClientRect(); if (r.width && r.width < innerWidth * .6) rs.push(r); });
-      return rs;
-    });
-    if (!out.length) { const sd = document.querySelector('#plant svg ellipse[data-hl="grace"]'); if (sd) out.push([sd.getBoundingClientRect()]); }
-    return out.map(rs => ({ L:Math.min(...rs.map(r => r.left)), R:Math.max(...rs.map(r => r.right)), T:Math.min(...rs.map(r => r.top)), B:Math.max(...rs.map(r => r.bottom)) }));
-  }
-  const bubs = () => [...document.querySelectorAll('.ap-bub')];
-  let busy = false;
-  function dress(b) {
-    if (!document.body.classList.contains('mp-walk') || busy || b.querySelector('.mk-head')) return;
-    busy = true;
-    const step = b.querySelector('.ab-step'), m = step && step.textContent.match(/(\d+)\s+of\s+(\d+)/);
-    const foc = [...document.querySelectorAll('#plant .ap-focus')];
-    const name = foc.length > 1 ? 'Side paths' : (foc[0] && foc[0].textContent.trim()) || 'Getting started';
-    const head = document.createElement('div'); head.className = 'mk-head';
-    head.innerHTML = '<span class="mk-stage"></span><span class="mk-count"></span>';
-    head.firstChild.textContent = name; head.lastChild.textContent = m ? m[1] + ' of ' + m[2] : '';
-    b.prepend(head);
-    if (m) { const d = document.createElement('div'); d.className = 'mk-dots';
-      for (let k = 1; k <= +m[2]; k++) { const i = document.createElement('i'); if (k < +m[1]) i.className = 'done'; if (k === +m[1]) i.className = 'now'; d.appendChild(i); }
-      b.querySelector('.ab-say').after(d); }
-    const bx = boxes(foc);
-    holes.forEach((h, k) => { const q = bx[k];
-      if (q) { h.setAttribute('cx', (q.L + q.R) / 2); h.setAttribute('cy', (q.T + q.B) / 2); h.setAttribute('rx', (q.R - q.L) / 2 + 46); h.setAttribute('ry', (q.B - q.T) / 2 + 40); }
-      else { h.setAttribute('rx', 0); h.setAttribute('ry', 0); } });
-    busy = false;
-  }
-  new MutationObserver(() => bubs().forEach(b => { if (!b.hidden) dress(b); })).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:['class'] });
-})();
-</script>
 </body>
 </html>
